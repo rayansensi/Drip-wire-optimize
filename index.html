@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DRIP WIRE SENSI PACK</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #0b0a10;
+    background-image: radial-gradient(#1f1a2e 1.2px, transparent 1.2px);
+    background-size: 20px 20px;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 440px;
+    margin: 20px auto;
+  }
+
+  /* LOGIN SCREEN */
+  #login-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 30px 10px;
+  }
+
+  .pixel-logo {
+    width: 78px;
+    height: 78px;
+    background: linear-gradient(135deg, #2b0f4c, #140826);
+    border: 3px solid #a855f7;
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.45), inset 0 0 15px rgba(217, 70, 239, 0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 22px;
+    position: relative;
+  }
+
+  .pixel-logo::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    width: 44px;
+    height: 6px;
+    background: #d946ef;
+    border-radius: 3px 3px 0 0;
+  }
+
+  .pixel-logo span {
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+    color: #ffffff;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px #d946ef;
+  }
+
+  .pixel-logo small {
+    font-size: 9px;
+    color: #e879f9;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+  }
+
+  .brand-title {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .brand-subtitle {
+    font-size: 11px;
+    color: #7c778e;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 34px;
+  }
+
+  .input-group {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 16px;
+  }
+
+  .input-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #8b85a1;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .key-box {
+    display: flex;
+    align-items: center;
+    background: #12101a;
+    border: 1px solid #2b243c;
+    border-radius: 8px;
+    padding: 6px 6px 6px 14px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  }
+
+  .key-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .key-box input::placeholder { color: #484259; }
+
+  .paste-btn {
+    background: #231936;
+    border: 1px solid #4c2d80;
+    color: #c084fc;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .continue-btn {
+    width: 100%;
+    background: #272038;
+    border: 1px solid #3c3057;
+    color: #7c7294;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 15px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+
+  .continue-btn.active {
+    background: linear-gradient(90deg, #7e22ce, #a855f7);
+    border-color: #d8b4fe;
+    color: #ffffff;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
+  }
+
+  .login-note {
+    font-size: 11px;
+    color: #5b556e;
+    margin-top: 16px;
+  }
+
+  /* COMMON PANEL STYLES */
+  #panel-screen, #admin-screen { display: none; padding-bottom: 30px; }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #12101a;
+    border: 1px solid #2b243c;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .header-left { display: flex; align-items: center; gap: 12px; }
+
+  .mini-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #581c87, #1e1033);
+    border: 2px solid #a855f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #f0abfc;
+  }
+
+  .header-title h2 { font-family: 'Chakra Petch', sans-serif; font-size: 15px; letter-spacing: 1px; }
+  .header-title p { font-size: 11px; color: #22c55e; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+  .dot-online { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 8px #22c55e; }
+
+  .logout-btn {
+    background: #1f192d;
+    border: 1px solid #392c54;
+    color: #a39bb8;
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .section-card {
+    background: #12101a;
+    border: 1px solid #2b243c;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #c084fc;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .badge {
+    font-size: 10px;
+    background: #2e1065;
+    color: #e9d5ff;
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 1px solid #7e22ce;
+  }
+
+  /* ADMIN CONTROLS */
+  .admin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .admin-input, .admin-select {
+    width: 100%;
+    background: #181424;
+    border: 1px solid #32284a;
+    color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    outline: none;
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: linear-gradient(90deg, #7e22ce, #c026d3);
+    border: none;
+    color: #fff;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .stat-box {
+    background: #181424;
+    border: 1px solid #2b2240;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .stat-box h3 { font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #e879f9; }
+  .stat-box p { font-size: 10px; color: #8b82a3; margin-top: 2px; }
+
+  .key-item {
+    background: #181424;
+    border: 1px solid #2b2240;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+
+  .key-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .key-code {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+
+  .status-badge {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+  .status-unused { background: #1e293b; color: #94a3b8; }
+  .status-active { background: #14532d; color: #4ade80; }
+  .status-expired { background: #7f1d1d; color: #f87171; }
+
+  .key-meta {
+    font-size: 11px;
+    color: #9e95b5;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .key-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .btn-sm {
+    flex: 1;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .btn-copy { background: #2e1065; color: #e9d5ff; border-color: #6b21a8; }
+  .btn-reset { background: #422006; color: #fde047; border-color: #854d0e; }
+  .btn-del { background: #450a0a; color: #fca5a5; border-color: #991b1b; }
+
+  /* USER PANEL TOGGLES */
+  .toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #1d1829;
+  }
+  .toggle-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .toggle-info h4 { font-size: 13px; font-weight: 600; color: #f3f0f8; }
+  .toggle-info p { font-size: 11px; color: #7c7591; margin-top: 2px; }
+
+  .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #241e33; transition: .3s; border-radius: 24px; border: 1px solid #3c3154;
+  }
+  .slider:before {
+    position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px;
+    background-color: #8b82a3; transition: .3s; border-radius: 50%;
+  }
+  input:checked + .slider { background-color: #7e22ce; border-color: #c084fc; box-shadow: 0 0 12px rgba(168, 85, 247, 0.5); }
+  input:checked + .slider:before { transform: translateX(20px); background-color: #fff; }
+
+  .os-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .os-tab {
+    background: #1a1626; border: 1px solid #2e2542; color: #8f87a6;
+    font-family: 'Chakra Petch', sans-serif; font-size: 13px; font-weight: 700;
+    padding: 10px; border-radius: 8px; cursor: pointer; text-align: center;
+  }
+  .os-tab.active { background: linear-gradient(90deg, #581c87, #7e22ce); border-color: #c084fc; color: #fff; }
+
+  .sensi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sensi-item {
+    background: #181424; border: 1px solid #29213b; border-radius: 8px;
+    padding: 10px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .sensi-item span { font-size: 11.5px; color: #a69ebd; }
+  .sensi-item strong { font-family: 'Chakra Petch', sans-serif; font-size: 15px; color: #e879f9; }
+
+  .extra-info {
+    margin-top: 10px; background: #181424; border-left: 3px solid #a855f7;
+    padding: 10px; border-radius: 6px; font-size: 11.5px; color: #d4cce6; line-height: 1.5;
+  }
+
+  #toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: #1f1633; border: 1px solid #a855f7; color: #ffffff;
+    padding: 10px 18px; border-radius: 25px; font-size: 12px; font-weight: 600;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.6); opacity: 0; pointer-events: none;
+    transition: opacity 0.3s; z-index: 999; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen">
+    <div class="pixel-logo">
+      <span>DRIP</span>
+      <small>SENSI</small>
+    </div>
+    <h1 class="brand-title">DRIP WIRE SENSI PACK</h1>
+    <p class="brand-subtitle">ACCESS YOUR PANEL</p>
+
+    <div class="input-group">
+      <label class="input-label">PRODUCT KEY</label>
+      <div class="key-box">
+        <input type="text" id="key-input" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off">
+        <button class="paste-btn" onclick="pasteKey()">📋 PASTE</button>
+      </div>
+    </div>
+
+    <button id="continue-btn" class="continue-btn" onclick="handleLogin()">CONTINUE</button>
+    <p class="login-note">OB 56 Updated • 1 Key = 1 Device Lock (Online)</p>
+  </div>
+
+  <!-- ADMIN PANEL SCREEN -->
+  <div id="admin-screen">
+    <div class="panel-header">
+      <div class="header-left">
+        <div class="mini-logo" style="border-color:#f59e0b; color:#fde047;">ADM</div>
+        <div class="header-title">
+          <h2>ADMIN KEY MANAGER</h2>
+          <p><span class="dot-online"></span> Firebase Connected</p>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">EXIT</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box"><h3 id="stat-total">0</h3><p>Total Keys</p></div>
+      <div class="stat-box"><h3 id="stat-active">0</h3><p>Active/Locked</p></div>
+      <div class="stat-box"><h3 id="stat-unused">0</h3><p>Unused</p></div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title">
+        <span>🔑 Generate New Keys</span>
+        <span class="badge">CLOUD DB</span>
+      </div>
+      <div class="admin-grid">
+        <select id="gen-duration" class="admin-select">
+          <option value="1">1 Day</option>
+          <option value="3">3 Days</option>
+          <option value="7" selected>7 Days</option>
+          <option value="30">30 Days</option>
+        </select>
+        <input type="number" id="gen-count" class="admin-input" value="1" min="1" max="20" placeholder="Quantity">
+      </div>
+      <div class="input-group" style="margin-bottom: 10px;">
+        <input type="text" id="gen-custom" class="admin-input" placeholder="Custom Prefix (e.g. RAYAN / WHITE)">
+      </div>
+      <button class="btn-primary" onclick="generateKeys()">+ GENERATE KEY</button>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title">
+        <span>📋 All Keys (Live)</span>
+        <button class="logout-btn" onclick="renderKeys()" style="padding:3px 8px;">↻ Refresh</button>
+      </div>
+      <div id="keys-list"><p style="font-size:12px; color:#6b6380; text-align:center;">Loading keys...</p></div>
+    </div>
+  </div>
+
+  <!-- USER PANEL SCREEN -->
+  <div id="panel-screen">
+    <div class="panel-header">
+      <div class="header-left">
+        <div class="mini-logo">DW</div>
+        <div class="header-title">
+          <h2>DRIP WIRE SENSI PACK</h2>
+          <p id="user-expiry"><span class="dot-online"></span> OB 56 Active</p>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">EXIT</button>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title">
+        <span>⚙️ Panel Functions</span>
+        <span class="badge">V6 PRO</span>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-info"><h4>Aim Lock Sensi</h4><p>Smooth crosshair drag stability</p></div>
+        <label class="switch"><input type="checkbox" onchange="toggleNotify('Aim Lock Sensi', this.checked)"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-info"><h4>Headshot Trick Boost</h4><p>Vertical drag responsiveness</p></div>
+        <label class="switch"><input type="checkbox" onchange="toggleNotify('Headshot Trick Boost', this.checked)"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-info"><h4>Touch Response 120Hz</h4><p>Zero delay screen sensitivity</p></div>
+        <label class="switch"><input type="checkbox" onchange="toggleNotify('Touch Response 120Hz', this.checked)"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-info"><h4>Recoil Stabilizer</h4><p>Reduces bullet spread on SMG & AR</p></div>
+        <label class="switch"><input type="checkbox" onchange="toggleNotify('Recoil Stabilizer', this.checked)"><span class="slider"></span></label>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title">
+        <span>🎯 Real Sensitivity</span>
+        <span class="badge">0 - 200</span>
+      </div>
+      <div class="os-tabs">
+        <div class="os-tab active" id="tab-android" onclick="switchOS('android')">ANDROID</div>
+        <div class="os-tab" id="tab-ios" onclick="switchOS('ios')">iOS (iPhone)</div>
+      </div>
+
+      <div id="sensi-android">
+        <div class="sensi-grid">
+          <div class="sensi-item"><span>General</span><strong>198</strong></div>
+          <div class="sensi-item"><span>Red Dot</span><strong>192</strong></div>
+          <div class="sensi-item"><span>2x Scope</span><strong>184</strong></div>
+          <div class="sensi-item"><span>4x Scope</span><strong>176</strong></div>
+          <div class="sensi-item"><span>Sniper</span><strong>115</strong></div>
+          <div class="sensi-item"><span>Free Look</span><strong>145</strong></div>
+        </div>
+        <div class="extra-info"><strong>DPI:</strong> 600–720 • <strong>Fire Button:</strong> 48%–52%</div>
+      </div>
+
+      <div id="sensi-ios" style="display: none;">
+        <div class="sensi-grid">
+          <div class="sensi-item"><span>General</span><strong>200</strong></div>
+          <div class="sensi-item"><span>Red Dot</span><strong>188</strong></div>
+          <div class="sensi-item"><span>2x Scope</span><strong>178</strong></div>
+          <div class="sensi-item"><span>4x Scope</span><strong>168</strong></div>
+          <div class="sensi-item"><span>Sniper</span><strong>108</strong></div>
+          <div class="sensi-item"><span>Free Look</span><strong>140</strong></div>
+        </div>
+        <div class="extra-info"><strong>Tracking Speed:</strong> Fast (90–100%) • <strong>Cursor:</strong> Refined / 120 • <strong>Fire Button:</strong> 44%–50%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- FIREBASE SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { 
+    getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, query, orderBy 
+  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB1Y2WiDdjYXPB4Z-yKNzitcKeG7SHhEaM",
+    authDomain: "rayanx-panel.firebaseapp.com",
+    projectId: "rayanx-panel",
+    storageBucket: "rayanx-panel.firebasestorage.app",
+    messagingSenderId: "386592667599",
+    appId: "1:386592667599:web:7699b72f43db02d09684ba"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const KEYS_COL = "dripwire_keys";
+  const ADMIN_PASS = "ADMIN123"; // Admin Password එක මෙතනින් වෙනස් කරන්න
+
+  function getDeviceId() {
+    let devId = localStorage.getItem('dw_device_id');
+    if (!devId) {
+      devId = 'DEV-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+      localStorage.setItem('dw_device_id', devId);
+    }
+    return devId;
+  }
+
+  function getDeviceInfo() {
+    const ua = navigator.userAgent;
+    if (/iPhone/i.test(ua)) return 'iPhone (iOS)';
+    if (/iPad/i.test(ua)) return 'iPad (iOS)';
+    if (/Android/i.test(ua)) return 'Android Phone';
+    return 'PC / Browser';
+  }
+
+  const keyInput = document.getElementById('key-input');
+  const continueBtn = document.getElementById('continue-btn');
+
+  keyInput.addEventListener('input', () => {
+    continueBtn.classList.toggle('active', keyInput.value.trim().length >= 3);
+  });
+
+  window.pasteKey = async function() {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) {
+        keyInput.value = text.trim().toUpperCase();
+        continueBtn.classList.add('active');
+        showToast('Pasted!');
+      }
+    } catch {
+      showToast('Paste manually inside the box');
+    }
+  };
+
+  window.handleLogin = async function() {
+    const inputVal = keyInput.value.trim().toUpperCase();
+    if (!inputVal) return showToast('Enter a key!');
+
+    if (inputVal === ADMIN_PASS) {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('admin-screen').style.display = 'block';
+      renderKeys();
+      showToast('Welcome Admin 👑');
+      return;
+    }
+
+    continueBtn.innerText = 'VERIFYING...';
+    try {
+      const ref = doc(db, KEYS_COL, inputVal);
+      const snap = await getDoc(ref);
+
+      if (!snap.exists()) {
+        continueBtn.innerText = 'CONTINUE';
+        return showToast('Invalid Key! Contact WhiteXStore');
+      }
+
+      const keyObj = snap.data();
+      const now = Date.now();
+      const currentDevice = getDeviceId();
+
+      if (keyObj.expiresAt && now > keyObj.expiresAt) {
+        continueBtn.innerText = 'CONTINUE';
+        return showToast('This Key has EXPIRED!');
+      }
+
+      if (keyObj.deviceId && keyObj.deviceId !== currentDevice) {
+        continueBtn.innerText = 'CONTINUE';
+        return showToast('Locked to another device! Contact Admin.');
+      }
+
+      if (!keyObj.deviceId) {
+        const expTime = now + (keyObj.days * 24 * 60 * 60 * 1000);
+        await updateDoc(ref, {
+          deviceId: currentDevice,
+          deviceName: getDeviceInfo(),
+          activatedAt: new Date().toLocaleString(),
+          expiresAt: expTime
+        });
+        keyObj.expiresAt = expTime;
+      }
+
+      const expDate = new Date(keyObj.expiresAt).toLocaleDateString();
+      document.getElementById('user-expiry').innerHTML = `<span class="dot-online"></span> Valid until: ${expDate}`;
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('panel-screen').style.display = 'block';
+      showToast('Login Success! Device Locked.');
+    } catch (err) {
+      console.error(err);
+      showToast('Connection error! Try again.');
+    } finally {
+      continueBtn.innerText = 'CONTINUE';
+    }
+  };
+
+  window.logout = function() {
+    document.getElementById('panel-screen').style.display = 'none';
+    document.getElementById('admin-screen').style.display = 'none';
+    document.getElementById('login-screen').style.display = 'flex';
+    keyInput.value = '';
+    continueBtn.classList.remove('active');
+  };
+
+  function randomSegment(len = 4) {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let s = '';
+    for (let i = 0; i < len; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return s;
+  }
+
+  window.generateKeys = async function() {
+    const days = parseInt(document.getElementById('gen-duration').value);
+    const count = Math.min(Math.max(parseInt(document.getElementById('gen-count').value) || 1, 1), 20);
+    const prefixRaw = document.getElementById('gen-custom').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const prefix = prefixRaw ? prefixRaw.slice(0, 6) : 'DRIP';
+
+    showToast('Generating keys...');
+    try {
+      for (let i = 0; i < count; i++) {
+        const code = `${prefix}-${randomSegment()}-${randomSegment()}`;
+        await setDoc(doc(db, KEYS_COL, code), {
+          code: code,
+          days: days,
+          createdAt: Date.now(),
+          deviceId: null,
+          deviceName: null,
+          activatedAt: null,
+          expiresAt: null
+        });
+      }
+      renderKeys();
+      showToast(`${count} Key(s) Saved Online!`);
+    } catch (e) {
+      console.error(e);
+      showToast('Error saving keys! Check Firestore Rules.');
+    }
+  };
+
+  window.renderKeys = async function() {
+    const list = document.getElementById('keys-list');
+    list.innerHTML = '<p style="font-size:12px; color:#6b6380; text-align:center;">Loading from Firebase...</p>';
+
+    try {
+      const q = query(collection(db, KEYS_COL), orderBy("createdAt", "desc"));
+      const snap = await getDocs(q);
+      const now = Date.now();
+
+      let total = 0, activeCount = 0, unusedCount = 0;
+      list.innerHTML = '';
+
+      if (snap.empty) {
+        list.innerHTML = '<p style="font-size:12px; color:#6b6380; text-align:center;">No keys generated yet.</p>';
+      }
+
+      snap.forEach(docSnap => {
+        total++;
+        const k = docSnap.data();
+        let status = 'UNUSED';
+        let badgeClass = 'status-unused';
+        if (k.deviceId) {
+          if (k.expiresAt && now > k.expiresAt) {
+            status = 'EXPIRED';
+            badgeClass = 'status-expired';
+          } else {
+            status = 'ACTIVE';
+            badgeClass = 'status-active';
+            activeCount++;
+          }
+        } else {
+          unusedCount++;
+        }
+
+        list.innerHTML += `
+          <div class="key-item">
+            <div class="key-item-top">
+              <span class="key-code">${k.code}</span>
+              <span class="status-badge ${badgeClass}">${status}</span>
+            </div>
+            <div class="key-meta">
+              Duration: <strong>${k.days} Days</strong><br>
+              Device: ${k.deviceId ? `${k.deviceName} (${k.deviceId})` : 'Not Used Yet'}<br>
+              Login Time: ${k.activatedAt ? k.activatedAt : '-'}
+            </div>
+            <div class="key-actions">
+              <button class="btn-sm btn-copy" onclick="copyText('${k.code}')">Copy</button>
+              <button class="btn-sm btn-reset" onclick="resetKey('${k.code}')">Reset Device</button>
+              <button class="btn-sm btn-del" onclick="deleteKey('${k.code}')">Delete</button>
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById('stat-total').innerText = total;
+      document.getElementById('stat-active').innerText = activeCount;
+      document.getElementById('stat-unused').innerText = unusedCount;
+    } catch (e) {
+      console.error(e);
+      list.innerHTML = '<p style="font-size:12px; color:#f87171; text-align:center;">Error loading keys. Check Firestore rules.</p>';
+    }
+  };
+
+  window.copyText = function(txt) {
+    navigator.clipboard.writeText(txt).then(() => showToast('Key Copied!'));
+  };
+
+  window.resetKey = async function(code) {
+    try {
+      await updateDoc(doc(db, KEYS_COL, code), {
+        deviceId: null,
+        deviceName: null,
+        activatedAt: null,
+        expiresAt: null
+      });
+      renderKeys();
+      showToast('Device Lock Reset!');
+    } catch {
+      showToast('Reset failed!');
+    }
+  };
+
+  window.deleteKey = async function(code) {
+    try {
+      await deleteDoc(doc(db, KEYS_COL, code));
+      renderKeys();
+      showToast('Key Deleted!');
+    } catch {
+      showToast('Delete failed!');
+    }
+  };
+
+  window.switchOS = function(os) {
+    document.getElementById('tab-android').classList.toggle('active', os === 'android');
+    document.getElementById('tab-ios').classList.toggle('active', os === 'ios');
+    document.getElementById('sensi-android').style.display = os === 'android' ? 'block' : 'none';
+    document.getElementById('sensi-ios').style.display = os === 'ios' ? 'block' : 'none';
+  };
+
+  window.toggleNotify = function(name, state) {
+    showToast(`${name} ${state ? 'ON ✅' : 'OFF'}`);
+  };
+
+  window.showToast = function(msg) {
+    const toast = document.getElementById('toast');
+    toast.innerText = msg;
+    toast.style.opacity = '1';
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => toast.style.opacity = '0', 2200);
+  };
+</script>
+
+</body>
+</html>
